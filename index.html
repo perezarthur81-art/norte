@@ -1094,6 +1094,8 @@ i18nLoad([["{0}% de tu ingreso va a ahorro e inversión (meta: 20%)","{0}% of yo
 ["Tus datos","Your data","Vos données"],
 ["Descargar copia de seguridad","Download backup","Télécharger une sauvegarde"],
 ["Restaurar copia","Restore backup","Restaurer une sauvegarde"],
+["Privacidad","Privacy","Confidentialité"],
+["Términos y reembolsos","Terms and refunds","Conditions et remboursements"],
 ["Cargar datos de ejemplo","Load sample data","Charger des données d’exemple"],
 ["Borrar todos mis datos","Erase all my data","Effacer toutes mes données"],
 ["{0} {1}. Herramienta educativa de organización financiera; no sustituye asesoría profesional.{2}","{0} {1}. An educational tool for organizing your finances; not a substitute for professional advice.{2}","{0} {1}. Outil pédagogique d’organisation financière ; il ne remplace pas un conseil professionnel.{2}"],
@@ -3594,7 +3596,7 @@ const CONFIG = {
   AI_PROXY_URL: '',
   SYNC_API_URL: '',
   // Correo de ayuda. Vacío = no se muestra.
-  SUPPORT_EMAIL: 'norte@arthurlabs.app',
+  SUPPORT_EMAIL: 'hola@arthurlabs.app',
 };
 // window.NORTE_CONFIG (definido antes de este script) puede cambiar precio y enlaces sin tocar el resto
 (function applyExternalConfig() {
@@ -5797,7 +5799,7 @@ function vAjustes(ctx) {
       <input type="file" id="import-file" accept="application/json,.json" hidden>
       <div class="hr"></div>
       <div class="row wrap"><button class="btn ghost small" data-act="demo-load">Cargar datos de ejemplo</button><button class="btn danger small" data-act="reset-all">Borrar todos mis datos</button></div></section>
-    <p class="tiny faint">${esc(CONFIG.APP_NAME)} ${esc(CONFIG.VERSION)}. Herramienta educativa de organización financiera; no sustituye asesoría profesional.${supportLink(tr('Ayuda:'))}</p>
+    <p class="tiny faint">${esc(CONFIG.APP_NAME)} ${esc(CONFIG.VERSION)}. Herramienta educativa de organización financiera; no sustituye asesoría profesional.${supportLink(tr('Ayuda:'))}${legalLinks()}</p>
   </div>`;
 }
 function devicesPanel() {
@@ -5827,6 +5829,7 @@ function devicesPanel() {
 }
 const maskKey = k => String(k).replace(/^(NORTE-\w{4})-\w{4}-\w{4}-(\w{4})$/, '$1-••••-••••-$2');
 const supportEmail = () => (/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(String(CONFIG.SUPPORT_EMAIL || '').trim()) ? String(CONFIG.SUPPORT_EMAIL).trim() : '');
+function legalLinks() { return ` · <a href="privacidad.html?lang=${LANG}" target="_blank" rel="noopener">${esc(tr('Privacidad'))}</a> · <a href="terminos.html?lang=${LANG}" target="_blank" rel="noopener">${esc(tr('Términos y reembolsos'))}</a>`; }
 function supportLink(pre) { const m = supportEmail(); return m ? _t` ${esc(pre)} <a href="mailto:${esc(m)}">${esc(m)}</a>` : ''; }
 
 /* ---------- Planes ---------- */
