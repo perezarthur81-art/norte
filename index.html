@@ -5799,7 +5799,7 @@ function vAjustes(ctx) {
       <input type="file" id="import-file" accept="application/json,.json" hidden>
       <div class="hr"></div>
       <div class="row wrap"><button class="btn ghost small" data-act="demo-load">Cargar datos de ejemplo</button><button class="btn danger small" data-act="reset-all">Borrar todos mis datos</button></div></section>
-    <p class="tiny faint">${esc(CONFIG.APP_NAME)} ${esc(CONFIG.VERSION)}. Herramienta educativa de organización financiera; no sustituye asesoría profesional.${supportLink(tr('Ayuda:'))}${legalLinks()}</p>
+    <p class="tiny faint">${esc(CONFIG.APP_NAME)} ${esc(CONFIG.VERSION)}. Herramienta educativa de organización financiera; no sustituye asesoría profesional.${supportLink(tr('Ayuda:')) + legalLinks()}</p>
   </div>`;
 }
 function devicesPanel() {
